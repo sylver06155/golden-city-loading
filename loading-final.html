@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Golden City RP</title>
+  <style>
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #080808; color: #fff5dc; font-family: Arial, sans-serif; }
+    #background { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; background: #080808; }
+    #background img { width: 100%; height: 100%; object-fit: cover; }
+    #shade { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0, 0, 0, 0.28); }
+    #title { position: fixed; top: 7%; left: 6%; text-shadow: 2px 2px 10px #000; }
+    #title p { margin: 0; color: #e1ae4c; font-size: 18px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; }
+    #server-name { margin: 8px 0 4px; color: #fff8e8; font-size: 54px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; }
+    #map-name { color: #fff8e8; font-size: 17px; letter-spacing: 2px; }
+    #loader { position: fixed; right: 10%; bottom: 8%; left: 10%; text-align: center; text-shadow: 2px 2px 10px #000; }
+    #status { margin-bottom: 14px; font-size: 20px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+    #track { width: 100%; height: 12px; border: 1px solid #dfb254; background: #17120c; }
+    #fill { width: 8%; height: 12px; background: #d39e36; }
+    #details { margin-top: 12px; color: #f6e1b2; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div id="background"><img src="https://sylver06155.github.io/golden-city-loading/golden-city-loading-background-v1.png" alt="Golden City"></div>
+  <div id="shade"></div>
+  <div id="title"><p>Bienvenue sur</p><div id="server-name">Golden City</div><div id="map-name">Paralake City V6.2</div></div>
+  <div id="loader"><div id="status">Connexion au serveur...</div><div id="track"><div id="fill"></div></div><div id="details">Préparation de votre arrivée à Golden City</div></div>
+  <script>
+    var totalFiles = 0, neededFiles = 0, currentProgress = 8;
+    var fill = document.getElementById("fill"), status = document.getElementById("status"), details = document.getElementById("details");
+    function setProgress(value) { value = Math.max(currentProgress, Math.min(100, value)); currentProgress = value; fill.style.width = value + "%"; }
+    function updateProgress() { if (!totalFiles) return; var done = totalFiles - neededFiles; setProgress(Math.round(done * 100 / totalFiles)); }
+    function GameDetails(serverName, serverURL, mapName, maxPlayers) { if (serverName) document.getElementById("server-name").innerHTML = serverName; if (mapName) document.getElementById("map-name").innerHTML = mapName.replace(/_/g, " "); if (maxPlayers) details.innerHTML = maxPlayers + " places disponibles"; }
+    function SetFilesTotal(total) { totalFiles = Number(total) || 0; neededFiles = totalFiles; updateProgress(); }
+    function SetFilesNeeded(needed) { neededFiles = Number(needed) || 0; updateProgress(); }
+    function DownloadingFile(fileName) { details.innerHTML = "Téléchargement en cours"; }
+    function SetStatusChanged(newStatus) { if (newStatus) status.innerHTML = newStatus; }
+  </script>
+</body>
+</html>
