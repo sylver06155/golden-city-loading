@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden City — Noël</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070d18;font-family:Arial,sans-serif;color:white}
+#scene{position:absolute;width:min(100vw,177.68vh);height:min(56.28vw,100vh);left:50%;top:50%;transform:translate(-50%,-50%);background:url('golden-city-hiver.png') center / 100% 100% no-repeat}
+#progress{position:absolute;left:26.4%;top:91.25%;width:47.2%;height:4.8%;box-sizing:border-box;border:2px solid #eac765;border-radius:999px;background:#080c12;overflow:hidden}
+#fill{width:0;height:100%;background:linear-gradient(90deg,#c18b35,#ffe2a0);transition:width .3s ease}
+#percent,#status{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;text-shadow:0 1px 3px #000;font-size:min(1.5vw,2.65vh)}
+#percent{left:66.7%;top:91.25%;height:4.8%;width:5.5%}
+#status{left:30%;top:87.4%;width:40%;height:3.8%;background:#101015;white-space:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="scene" aria-label="Golden City enneigée">
+<div id="status">Connexion au serveur…</div>
+<div id="progress"><div id="fill"></div></div>
+<div id="percent">0 %</div>
+</div>
+<script>
+var total=0,needed=0,shown=0;
+var fill=document.getElementById('fill'),percent=document.getElementById('percent'),statusLabel=document.getElementById('status');
+function progress(){
+ if(!total)return;
+ shown=Math.max(shown,Math.min(100,Math.round((total-needed)*100/total)));
+ fill.style.width=shown+'%';
+ percent.textContent=shown+' %';
+}
+function GameDetails(serverName,serverURL,mapName,maxPlayers){}
+function SetFilesTotal(value){total=Math.max(0,Number(value)||0);needed=total;progress();}
+function SetFilesNeeded(value){needed=Math.max(0,Number(value)||0);progress();}
+function DownloadingFile(fileName){statusLabel.textContent='Téléchargement des contenus…';}
+function SetStatusChanged(value){if(value)statusLabel.textContent=String(value);}
+</script>
+</body>
+</html>
