@@ -1,39 +1,43 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golden City — Noël</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070d18;font-family:Arial,sans-serif;color:white}
-#scene{position:absolute;width:min(100vw,177.68vh);height:min(56.28vw,100vh);left:50%;top:50%;transform:translate(-50%,-50%);background:url('golden-city-hiver.png') center / 100% 100% no-repeat}
-#progress{position:absolute;left:26.4%;top:91.25%;width:47.2%;height:4.8%;box-sizing:border-box;border:2px solid #eac765;border-radius:999px;background:#080c12;overflow:hidden}
-#fill{width:0;height:100%;background:linear-gradient(90deg,#c18b35,#ffe2a0);transition:width .3s ease}
-#percent,#status{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;text-shadow:0 1px 3px #000;font-size:min(1.5vw,2.65vh)}
-#percent{left:66.7%;top:91.25%;height:4.8%;width:5.5%}
-#status{left:30%;top:87.4%;width:40%;height:3.8%;background:#101015;white-space:nowrap;overflow:hidden}
-</style>
-</head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden City — Le Journal</title>
+<style>body{margin:0;background:#060b13;overflow:hidden}svg{display:block;width:100vw;height:100vh;font:bold 27px Georgia,"Times New Roman",serif;text-anchor:middle;fill:#fff4d9}#clock,#percent{fill:url(#gold);stroke:#40260c;stroke-width:.4px}#fill{transition:width .25s ease}</style></head>
 <body>
-<div id="scene" aria-label="Golden City enneigée">
-<div id="status">Connexion au serveur…</div>
-<div id="progress"><div id="fill"></div></div>
-<div id="percent">0 %</div>
-</div>
+<svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<linearGradient id="gold" x2="0%" y2="100%"><stop stop-color="#fff5c3"/><stop offset=".55" stop-color="#ffdc72"/><stop offset="1" stop-color="#d3921a"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#131419"/><stop offset=".5" stop-color="#0b0c11"/><stop offset="1" stop-color="#101116"/></linearGradient>
+</defs>
+<image xlink:href="golden-journal.png" width="1672" height="941"/>
+<rect x="1299" y="31" width="334" height="35" fill="url(#shade)"/>
+<rect x="1301" y="71" width="330" height="53" fill="url(#shade)"/>
+<text id="date" x="1466" y="57"></text>
+<text id="clock" x="1466" y="119" style="font-size:63px"></text>
+<rect x="478" y="914" width="616" height="18" rx="9" fill="#100f10"/>
+<rect id="fill" x="480" y="915" width="0" height="16" rx="8" fill="url(#gold)"/>
+<rect x="1117" y="902" width="96" height="36" fill="#101114"/>
+<text id="percent" x="1164" y="930" style="font-size:31px;font-style:italic">0 %</text>
+</svg>
 <script>
-var total=0,needed=0,shown=0;
-var fill=document.getElementById('fill'),percent=document.getElementById('percent'),statusLabel=document.getElementById('status');
-function progress(){
- if(!total)return;
- shown=Math.max(shown,Math.min(100,Math.round((total-needed)*100/total)));
- fill.style.width=shown+'%';
- percent.textContent=shown+' %';
+var day=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",weekday:"long",day:"numeric",month:"long"});
+var hour=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hour12:false});
+function tick(){
+ var now=new Date(), d=day.format(now).replace(" 1 "," 1ᵉʳ ");
+ document.getElementById("date").textContent=d.charAt(0).toUpperCase()+d.slice(1);
+ document.getElementById("clock").textContent=hour.format(now);
+ setTimeout(tick,60000-now.getTime()%60000+10);
 }
-function GameDetails(serverName,serverURL,mapName,maxPlayers){}
-function SetFilesTotal(value){total=Math.max(0,Number(value)||0);needed=total;progress();}
-function SetFilesNeeded(value){needed=Math.max(0,Number(value)||0);progress();}
-function DownloadingFile(fileName){statusLabel.textContent='Téléchargement des contenus…';}
-function SetStatusChanged(value){if(value)statusLabel.textContent=String(value);}
-</script>
-</body>
-</html>
+tick();
+var total=0,needed=null,shown=0;
+function progress(){
+ if(!total || needed===null)return;
+ shown=Math.max(shown,Math.min(100,Math.round(100*(total-needed)/total)));
+ document.getElementById("fill").setAttribute("width",614*shown/100);
+ document.getElementById("percent").textContent=shown+" %";
+}
+function SetFilesTotal(n){total=Math.max(0,Number(n)||0);progress()}
+function SetFilesNeeded(n){needed=Math.max(0,Number(n)||0);progress()}
+function GameDetails(){}
+function DownloadingFile(){}
+function SetStatusChanged(){}
+</script></body></html>
